@@ -21,7 +21,7 @@ async def main():
 
     pygame.mixer.init()
     pygame.mixer.music.load("music/background.ogg")
-    pygame.mixer.music.set_volume(0.1) # 0 - 1
+    pygame.mixer.music.set_volume(0.15) # 0 - 1
     pygame.mixer.music.play(-1) # -1 : loop the .ogg file
     music_on = True
 
