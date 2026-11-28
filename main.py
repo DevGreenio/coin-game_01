@@ -22,6 +22,7 @@ async def main():
     pygame.mixer.init()
     pygame.mixer.music.load("music/background.ogg")
     pygame.mixer.music.set_volume(0.25)  
+    pygame.mixer.music.play(-1)
 
     #Loading Graphics
     player_frames=[]
