@@ -20,7 +20,7 @@ async def main():
     screen = pygame.display.set_mode((WIDTH, HEIGHT))
 
     background=pygame.mixer.Sound("music/background.ogg")
-    background.set_volume(0.25)
+    background.set_volume(0.2)
     background.play(-1)
 
     #Loading Graphics
