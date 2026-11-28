@@ -7,7 +7,7 @@ random.seed(time.time_ns())
 
 # ---------------- Ρυθμίσεις ----------------
 WIDTH, HEIGHT = 800, 600
-FPS = 10000
+FPS = 120
 GAME_TIME = 65
 TARGET=70
 STARTING_LIVES = 3
