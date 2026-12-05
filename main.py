@@ -26,11 +26,11 @@ async def main():
     music_on = True
 
     coin_sound = pygame.mixer.Sound("music/coin.ogg")
-    coin_sound.set_volume(0.8)
+    coin_sound.set_volume(0.3)
     win_sound=pygame.mixer.Sound("music/win.ogg")
-    win_sound.set_volume(0.8)
+    win_sound.set_volume(0.3)
     hit_sound=pygame.mixer.Sound("music/hit.ogg")
-    hit_sound.set_volume(0.8)
+    hit_sound.set_volume(0.3)
 
     #Loading Graphics
     player_frames=[]
