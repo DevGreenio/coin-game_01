@@ -2,12 +2,13 @@ import asyncio
 import random
 import pygame  # noqa: F401 — ΜΗΝ το σβήσεις: το pygbag διαβάζει ΜΟΝΟ αυτό το αρχείο για imports
 import time
+from platform import window
 
 random.seed(time.time_ns())
 
 # ---------------- Ρυθμίσεις ----------------
 WIDTH, HEIGHT = 800, 600
-FPS = 120
+FPS = 60
 GAME_TIME = 65
 TARGET=70
 STARTING_LIVES = 3
@@ -71,6 +72,9 @@ async def main():
     speed = 5
     lives=STARTING_LIVES
     last_hit_time= -HIT_COOLDOWN
+
+    
+    highscore =int(window.localStorage.gettItem("highscore") or 0) #"highscore" : 100
 
     enemy_x= 100
     enemy_y=150
@@ -192,6 +196,7 @@ async def main():
                     lives -=1
                     last_hit_time=current_time
                     hit_sound.play()
+
                 
                     player.x=380
                     player.y=280
@@ -220,6 +225,10 @@ async def main():
                 game_over=True
                 won=True
                 win_sound.play()
+                if score>highscore:
+                    highscore = score
+                    window.localStorage.setItem("highscore", str(highscore))
+
 
 
         
@@ -261,11 +270,12 @@ async def main():
         screen.blit(txtfps, (20, 50))
         life_text=font.render(f"Lives: {lives}", True, (255,255,255))
         screen.blit(life_text, (550,50))
+        
 
         if game_over:
             if won:
                 msg = "You Win"
-                win_sound.play()
+                
             else:
                 msg= "You Lose"
 
