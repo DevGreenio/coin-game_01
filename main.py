@@ -263,6 +263,7 @@ async def main():
         if game_over:
             if won:
                 msg = "You Win"
+                win_sound.play()
             else:
                 msg= "You Lose"
 
