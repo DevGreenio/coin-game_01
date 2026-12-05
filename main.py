@@ -25,6 +25,13 @@ async def main():
     pygame.mixer.music.play(-1) # -1 : loop the .ogg file
     music_on = True
 
+    coin_sound = pygame.mixer.Sound("music/coin.ogg")
+    coin_sound.set_volume(0.8)
+    win_sound=pygame.mixer.Sound("music/win.ogg")
+    win_sound.set_volume(0.8)
+    hit_sound=pygame.mixer.Sound("music/hit.ogg")
+    hit_sound.set_volume(0.8)
+
     #Loading Graphics
     player_frames=[]
 
@@ -156,6 +163,7 @@ async def main():
                 coin_x=random.randint(20, WIDTH - 20)
                 coin_y=random.randint(20, HEIGHT - 20)
                 score+=coin_value
+                coin_sound.play()
                 coin_type = random.randint(1,10)
                 if coin_type <=6:
                     coin_color=(255, 209, 102) #yellow
