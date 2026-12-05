@@ -219,6 +219,7 @@ async def main():
             if time_left <=0 and score >= TARGET:
                 game_over=True
                 won=True
+                win_sound.play()
 
 
         
