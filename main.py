@@ -74,7 +74,7 @@ async def main():
     last_hit_time= -HIT_COOLDOWN
 
     
-    highscore =int(window.localStorage.gettItem("highscore") or 0) #"highscore" : 100
+    highscore =int(window.localStorage.getItem("highscore") or 0) #"highscore" : 100
 
     enemy_x= 100
     enemy_y=150
@@ -270,7 +270,7 @@ async def main():
         screen.blit(txtfps, (20, 50))
         life_text=font.render(f"Lives: {lives}", True, (255,255,255))
         screen.blit(life_text, (550,50))
-        
+
 
         if game_over:
             if won:
