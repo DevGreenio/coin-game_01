@@ -191,6 +191,7 @@ async def main():
                 if current_time - last_hit_time >= HIT_COOLDOWN:
                     lives -=1
                     last_hit_time=current_time
+                    hit_sound.play()
                 
                     player.x=380
                     player.y=280
